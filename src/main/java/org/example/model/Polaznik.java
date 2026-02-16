@@ -1,9 +1,28 @@
 package org.example.model;
 
+
+import jakarta.persistence.*;
+
+import java.util.ArrayList;
+import java.util.List;
+
+@Entity
+@Table(name = "Polaznik")
 public class Polaznik {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Column(name = "PolaznikID")
     private int id;
+    @Column(name = "Ime")
     private String ime;
+    @Column(name = "Prezime")
     private String prezime;
+
+
+    @OneToMany(mappedBy = "polaznik")
+    private List<Upis> upisi = new ArrayList<>();
+
 
     public Polaznik() {
     }

@@ -1,13 +1,29 @@
 package org.example.model;
 
+
+import jakarta.persistence.*;
+
+@Entity
+@Table(name = "Upis")
 public class Upis {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Column(name = "UpisID")
     private int id;
+
+
+    @ManyToOne
+    @JoinColumn(name = "IDPolaznik")
     private Polaznik polaznik;
+
+    @ManyToOne
+    @JoinColumn(name = "IDProgramObrazovanja")
     private ProgramObrazovanja program;
+
 
     public Upis() {
     }
-
     public Upis(Polaznik polaznik, ProgramObrazovanja program) {
         this.polaznik = polaznik;
         this.program = program;

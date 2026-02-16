@@ -1,10 +1,27 @@
 package org.example.model;
 
-public class ProgramObrazovanja {
+import jakarta.persistence.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
+
+@Entity
+@Table(name = "ProgramObrazovanja")
+public class ProgramObrazovanja {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+
+    @Column(name = "ProgramObrazovanjaID")
     private int id;
+    @Column(name = "Naziv")
     private String naziv;
+    @Column(name = "CSVET")
     private int csvet;
+
+
+    @OneToMany(mappedBy = "program")
+    private List<Upis> upisi = new ArrayList<>();
 
     public ProgramObrazovanja() {
     }
